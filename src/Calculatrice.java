@@ -8,7 +8,14 @@ public class Calculatrice {
     int boardWidth = 360;
     int boardHeight= 540;
 
+    Color customLightGray= new Color(212,212,212);
+    Color customDarkGray =new Color(80, 80, 80);
+    Color customBlack =new Color(28, 28, 28);
+    Color customOrange =new Color(255, 149, 0);
+
     JFrame frame=new JFrame("Calculatrice");
+    JLabel displayLabel= new JLabel();
+    JPanel displayPanel= new JPanel();
 
     Calculatrice(){
         frame.setVisible(true);
@@ -17,6 +24,18 @@ public class Calculatrice {
         frame.setResizable(false);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
+
+        displayLabel.setBackground(customBlack);
+        displayLabel.setForeground(Color.white);
+        displayLabel.setFont(new Font("Arial", Font.PLAIN, 80));
+        displayLabel.setHorizontalAlignment(JLabel.RIGHT);
+        displayLabel.setText("0");
+        displayLabel.setOpaque(true);
+
+        displayPanel.setLayout(new BorderLayout());
+        displayPanel.add(displayLabel);
+        frame.add(displayPanel, BorderLayout.NORTH);
+
 
     }
 }
